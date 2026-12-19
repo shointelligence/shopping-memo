@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>買い物メモ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>🛒 買い物メモ</h1>
+    <p class="sub">気になる商品をURL・価格つきでメモしておけます</p>
+  </header>
+
+  <main class="container">
+    <!-- 入力フォーム -->
+    <section class="card">
+      <h2 id="form-title">商品を追加</h2>
+      <form id="item-form" class="item-form" autocomplete="off">
+        <input type="hidden" id="edit-id">
+
+        <label>
+          商品名 <span class="req">*</span>
+          <input type="text" id="name" required placeholder="例：ワイヤレスイヤホン">
+        </label>
+
+        <label>
+          商品URL
+          <input type="url" id="url" placeholder="https://...">
+        </label>
+
+        <div class="row">
+          <label>
+            価格（円）
+            <input type="number" id="price" min="0" step="1" placeholder="例：3980">
+          </label>
+
+          <label>
+            ショップ
+            <select id="shop">
+              <option value="amazon">Amazon</option>
+              <option value="rakuten">楽天市場</option>
+              <option value="yahoo">Yahoo!ショッピング</option>
+              <option value="mercari">メルカリ</option>
+              <option value="other">その他</option>
+            </select>
+          </label>
+
+          <label>
+            ジャンル
+            <select id="genre">
+              <option value="food">食品・飲料</option>
+              <option value="daily">日用品</option>
+              <option value="fashion">ファッション</option>
+              <option value="electronics">家電・PC</option>
+              <option value="books">本・文具</option>
+              <option value="hobby">趣味・ゲーム</option>
+              <option value="beauty">美容・健康</option>
+              <option value="other">その他</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          メモ
+          <textarea id="memo" rows="2" placeholder="例：セール時に購入したい、色はブラック希望"></textarea>
+        </label>
+
+        <div class="form-buttons">
+          <button type="submit" class="btn primary" id="submit-btn">追加する</button>
+          <button type="button" class="btn ghost" id="cancel-btn" hidden>編集をやめる</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 絞り込み -->
+    <section class="card filters">
+      <div class="row">
+        <label>
+          ショップで絞り込み
+          <select id="filter-shop">
+            <option value="all">すべて</option>
+            <option value="amazon">Amazon</option>
+            <option value="rakuten">楽天市場</option>
+            <option value="yahoo">Yahoo!ショッピング</option>
+            <option value="mercari">メルカリ</option>
+            <option value="other">その他</option>
+          </select>
+        </label>
+        <label>
+          ジャンルで絞り込み
+          <select id="filter-genre">
+            <option value="all">すべて</option>
+            <option value="food">食品・飲料</option>
+            <option value="daily">日用品</option>
+            <option value="fashion">ファッション</option>
+            <option value="electronics">家電・PC</option>
+            <option value="books">本・文具</option>
+            <option value="hobby">趣味・ゲーム</option>
+            <option value="beauty">美容・健康</option>
+            <option value="other">その他</option>
+          </select>
+        </label>
+        <label>
+          並び替え
+          <select id="sort">
+            <option value="newest">追加が新しい順</option>
+            <option value="oldest">追加が古い順</option>
+            <option value="price-asc">価格が安い順</option>
+            <option value="price-desc">価格が高い順</option>
+            <option value="name">名前順</option>
+          </select>
+        </label>
+      </div>
+      <div class="summary" id="summary"></div>
+    </section>
+
+    <!-- 一覧 -->
+    <section id="list" class="list"></section>
+    <p id="empty" class="empty" hidden>まだ商品がありません。上のフォームから追加してください。</p>
+
+    <!-- 保存・読み込み -->
+    <section class="card backup">
+      <h2>データの保存・読み込み</h2>
+      <p class="hint">メモはこのブラウザ内に保存されます。別の端末に移す場合はエクスポートしてください。</p>
+      <div class="form-buttons">
+        <button class="btn" id="export-btn">JSONで書き出す</button>
+        <label class="btn file-btn">
+          JSONを読み込む
+          <input type="file" id="import-file" accept="application/json" hidden>
+        </label>
+        <button class="btn danger" id="clear-btn">すべて削除</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>買い物メモ（個人用の簡易ツール）</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
